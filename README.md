@@ -51,7 +51,7 @@ The migration creates user-owned profile, nutrition goal, preference, meal, food
 
 1. Create an API key in Google AI Studio for the Gemini API.
 2. Add it as `GEMINI_API_KEY` in the local server environment or deployment secret settings. Never use a `NEXT_PUBLIC_` prefix.
-3. `GEMINI_MODEL` defaults to `gemini-2.5-flash`; override only with a model available to your API key.
+3. `GEMINI_MODEL` defaults to `gemini-3.5-flash-lite`; override only with a model available to your API key.
 
 The analyze endpoint requires a verified signed-in user, validates and compresses supported images, applies a persistent per-user daily scan limit, requests JSON, and rejects malformed nutrition data. Provider failures consume the attempted scan quota to prevent retries being used as a quota bypass.
 
@@ -65,7 +65,7 @@ The analyze endpoint requires a verified signed-in user, validates and compresse
 | `NEXT_PUBLIC_GOOGLE_OAUTH_ENABLED` | No | Show the Google sign-in option only after the Supabase OAuth provider is configured |
 | `SUPABASE_SERVICE_ROLE_KEY` | For account deletion | Server-only Supabase admin key |
 | `GEMINI_API_KEY` | For food analysis | Server-only Google Gemini key |
-| `GEMINI_MODEL` | No | Gemini model name; defaults to `gemini-2.5-flash` |
+| `GEMINI_MODEL` | No | Gemini model name; defaults to `gemini-3.5-flash-lite` |
 
 ## Checks
 
@@ -80,10 +80,11 @@ The app also includes focused automated tests for nutrition-result and goal vali
 ## Vercel deployment
 
 1. Import the repository into Vercel. Do not deploy publicly until you have reviewed the privacy/legal copy, provider settings, budget limits, and this deployment plan.
-2. Configure all required environment variables for the intended Vercel environments. `GEMINI_API_KEY` and `SUPABASE_SERVICE_ROLE_KEY` must remain server-only.
-3. Apply the Supabase migration and set the production Site URL and callback allowlist to `https://YOUR_DOMAIN/auth/callback`.
-4. Configure Google OAuth redirect URLs and production email delivery if those providers are enabled.
-5. Run the checks above, then deploy only with explicit approval. Set Google Cloud API quotas and billing alerts before enabling Gemini in production.
+2. In **Project Settings → Build and Deployment**, use the **Next.js** framework preset and leave **Output Directory** unset (the framework default). Do not set it to `public`; this application is a Next.js server-rendered app, not a static export.
+3. Configure all required environment variables for the intended Vercel environments. `GEMINI_API_KEY` and `SUPABASE_SERVICE_ROLE_KEY` must remain server-only.
+4. Apply the Supabase migration and set the production Site URL and callback allowlist to `https://YOUR_DOMAIN/auth/callback`.
+5. Configure Google OAuth redirect URLs and production email delivery if those providers are enabled.
+6. Run the checks above, then deploy only with explicit approval. Set Google Cloud API quotas and billing alerts before enabling Gemini in production.
 
 ## Privacy and security notes
 
