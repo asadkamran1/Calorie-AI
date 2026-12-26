@@ -80,7 +80,7 @@ The app also includes focused automated tests for nutrition-result and goal vali
 ## Vercel deployment
 
 1. Import the repository into Vercel. Do not deploy publicly until you have reviewed the privacy/legal copy, provider settings, budget limits, and this deployment plan.
-2. In **Project Settings → Build and Deployment**, use the **Next.js** framework preset and leave **Output Directory** unset (the framework default). Do not set it to `public`; this application is a Next.js server-rendered app, not a static export.
+2. The repository's [`vercel.json`](./vercel.json) selects the Next.js framework and `.next` build output. In **Project Settings → Build and Deployment**, ensure the Framework Preset is **Next.js** and that no project-level override replaces `.next` with `public`; this is a server-rendered app, not a static export.
 3. Configure all required environment variables for the intended Vercel environments. `GEMINI_API_KEY` and `SUPABASE_SERVICE_ROLE_KEY` must remain server-only.
 4. Apply the Supabase migration and set the production Site URL and callback allowlist to `https://YOUR_DOMAIN/auth/callback`.
 5. Configure Google OAuth redirect URLs and production email delivery if those providers are enabled.
